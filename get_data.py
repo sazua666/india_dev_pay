@@ -2,28 +2,22 @@ from pathlib import Path
 
 import pandas as pd
 
-COMMIT = "16d1730d725ebda7d60573a4732284675c8b2447"
-BASE = (
-    "https://raw.githubusercontent.com/rfordatascience/tidytuesday/"
-    f"{COMMIT}/data/2024/2024-09-03/"
+URL = (
+    "https://github.com/StackExchange/Survey/raw/refs/heads/main/"
+    "packages/archive/2026/survey_results_public.csv"
 )
 COLUMNS = [
-    "response_id", "main_branch", "country", "currency", "comp_total",
-    "years_code_pro", "dev_type", "org_size", "remote_work", "ed_level",
+    "ResponseId", "CodeMain", "Employment", "Country", "Currency", "Compensation",
+    "WorkExp", "Role", "OrgSize", "WorkSetting", "Education",
 ]
 
 
 def main():
     out = Path(__file__).parent / "data"
     out.mkdir(exist_ok=True)
-    survey = pd.read_csv(
-        BASE + "stackoverflow_survey_single_response.csv", usecols=COLUMNS
-    )
-    india = survey.loc[survey["country"] == "India", COLUMNS]
-    india.to_csv(out / "india_2024.csv", index=False)
-    labels = pd.read_csv(BASE + "qname_levels_single_response_crosswalk.csv")
-    labels = labels[labels["qname"].isin(COLUMNS)]
-    labels.to_csv(out / "labels.csv", index=False)
+    survey = pd.read_csv(URL, usecols=COLUMNS)
+    india = survey.loc[survey["Country"] == "India", COLUMNS]
+    india.to_csv(out / "india_2026.csv", index=False)
     print(f"{len(survey):,} answers worldwide, {len(india):,} from India saved")
 
 

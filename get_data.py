@@ -1,9 +1,3 @@
-"""Download the survey file and save the India answers to data/.
-
-You only need this to rebuild the data: the India extract is already in data/.
-Source: Stack Overflow Developer Survey 2024 (ODbL 1.0), in the smaller copy
-published by the TidyTuesday project. The commit is fixed so the file can't change.
-"""
 from pathlib import Path
 
 import pandas as pd
